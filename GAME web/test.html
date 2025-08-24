@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ส่งความคิดเห็น</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #eee;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h2 {
+      color: #ff4444;
+    }
+    textarea {
+      width: 80%;
+      max-width: 400px;
+      height: 100px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      resize: none;
+      background: #222;
+      color: #eee;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ff4444;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <h2>ส่งความคิดเห็นถึงทีมงาน</h2>
+  <form id="feedbackForm">
+    <textarea id="message" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea><br>
+    <button type="submit">ส่ง</button>
+  </form>
+
+  <script>
+    // 👉 ใส่ Webhook URL ของ Discord ตรงนี้
+    const webhookURL = "https://discord.com/api/webhooks/https://discord.com/api/webhooks/1408844333473595524/nPUesIYogCV-Hg75yvUthFjh9rhSYBtn2UcVDlkfjAUhiyTY9FQyVwcx7b8ACP1jV0dA";
+
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const msg = document.getElementById("message").value.trim();
+
+      if (!msg) {
+        alert("กรุณาพิมพ์ข้อความก่อนส่ง!");
+        return;
+      }
+
+      fetch(webhookURL, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ content: "📩 ความคิดเห็นใหม่: " + msg }),
+  mode: "no-cors"   // เพิ่มตรงนี้
+})
+
+      }).then(() => {
+        alert("ส่งเรียบร้อย!");
+        document.getElementById("message").value = "";
+      }).catch(err => alert("ผิดพลาด: " + err));
+    });
+  </script>
+</body>
+</html>
